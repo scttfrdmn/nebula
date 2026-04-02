@@ -1,16 +1,16 @@
 # C/C++ Backend Guide
 
-This guide provides an overview of the C/C++ backend in the Prism framework, which allows for generating, compiling, and executing optimized architecture-specific C/C++ code.
+This guide provides an overview of the C/C++ backend in the Nebula framework, which allows for generating, compiling, and executing optimized architecture-specific C/C++ code.
 
 ## Overview
 
-The C/C++ backend enables Prism to generate highly optimized code using architecture-specific SIMD instructions and compiler optimizations. This approach provides excellent performance while maintaining better portability than direct assembly code.
+The C/C++ backend enables Nebula to generate highly optimized code using architecture-specific SIMD instructions and compiler optimizations. This approach provides excellent performance while maintaining better portability than direct assembly code.
 
 The backend supports:
 - Architecture-specific SIMD optimizations (NEON, SVE, SSE, AVX, AVX-512)
 - Dynamic code generation based on detected hardware capabilities
 - Cross-platform compilation and execution
-- Integration with the Prism operation framework
+- Integration with the Nebula operation framework
 
 ## Components
 

@@ -1,5 +1,5 @@
 """
-AWS Inferentia 2 specific backend implementation for Prism.
+AWS Inferentia 2 specific backend implementation for Nebula.
 
 This module provides specialized optimization and execution logic for 
 second-generation AWS Inferentia hardware.

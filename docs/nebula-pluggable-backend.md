@@ -1,8 +1,8 @@
-# PRISM Pluggable Backend Architecture: Cross-Platform Scientific Computing
+# NEBULA Pluggable Backend Architecture: Cross-Platform Scientific Computing
 
 ## 1. Executive Summary
 
-This document outlines the pluggable backend architecture for PRISM (Parallel Research Infrastructure for Scientific Multiprocessing), enabling it to serve as a cross-platform scientific computing framework. While initially targeting AWS Silicon (Graviton, Trainium, and Inferentia), this architecture provides a foundation for supporting multiple hardware platforms, including NVIDIA GPUs with CUDA, creating a truly unified programming model for scientific computing across diverse acceleration technologies.
+This document outlines the pluggable backend architecture for NEBULA (Parallel Research Infrastructure for Scientific Multiprocessing), enabling it to serve as a cross-platform scientific computing framework. While initially targeting AWS Silicon (Graviton, Trainium, and Inferentia), this architecture provides a foundation for supporting multiple hardware platforms, including NVIDIA GPUs with CUDA, creating a truly unified programming model for scientific computing across diverse acceleration technologies.
 
 The pluggable backend approach delivers several critical advantages:
 - **Future-proof adaptability** to new hardware generations
@@ -10,7 +10,7 @@ The pluggable backend approach delivers several critical advantages:
 - **Workload-optimized dispatching** to the most suitable hardware
 - **Extensibility** to support additional hardware platforms
 
-This design enables scientific code written once in PRISM to run efficiently on diverse hardware targets, maximizing both investment protection and performance optimization opportunities.
+This design enables scientific code written once in NEBULA to run efficiently on diverse hardware targets, maximizing both investment protection and performance optimization opportunities.
 
 ## 2. Architectural Overview
 
@@ -18,7 +18,7 @@ This design enables scientific code written once in PRISM to run efficiently on 
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                      PRISM Unified API Layer                         │
+│                      NEBULA Unified API Layer                         │
 └─────────────────────────────────┬───────────────────────────────────┘
                                   │
                                   ▼
@@ -43,7 +43,7 @@ This design enables scientific code written once in PRISM to run efficiently on 
 
 ### 2.2 Core Components
 
-#### 2.2.1 Prism Unified API Layer
+#### 2.2.1 Nebula Unified API Layer
 - Provides consistent high-level interfaces across all backends
 - Implements domain-specific libraries for genomics, chemistry, physics, etc.
 - Translates scientific computing patterns to hardware-agnostic operations
@@ -69,10 +69,10 @@ This design enables scientific code written once in PRISM to run efficiently on 
 
 ### 3.1 Unified Programming Model
 
-Prism provides a consistent programming experience across hardware platforms:
+Nebula provides a consistent programming experience across hardware platforms:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Load data
 sequences = pr.genomics.load_sequences("samples.fastq")
@@ -91,12 +91,12 @@ results = analyze_variants(sequences, reference)
 
 ### 3.2 Hardware Selection Mechanisms
 
-Prism supports multiple approaches to hardware selection:
+Nebula supports multiple approaches to hardware selection:
 
 #### 3.2.1 Automatic (Default)
 
 ```python
-# Prism automatically selects optimal hardware based on workload
+# Nebula automatically selects optimal hardware based on workload
 pr.initialize()  # Auto-detect and use best available hardware
 results = analyze_variants(sequences, reference)
 ```
@@ -138,7 +138,7 @@ with pr.execution_policy(budget_policy):
 
 ### 3.3 Multi-Backend Pipeline Execution
 
-Prism supports complex pipelines spanning multiple hardware backends:
+Nebula supports complex pipelines spanning multiple hardware backends:
 
 ```python
 @pr.pipeline
@@ -177,7 +177,7 @@ result = genomic_pipeline(
 Each backend implements a standardized interface:
 
 ```python
-class PrismBackend:
+class NebulaBackend:
     def get_capabilities(self) -> BackendCapabilities:
         """Return hardware capabilities descriptor"""
         pass
@@ -205,11 +205,11 @@ class PrismBackend:
 ### 4.2 AWS Silicon Backend Implementation
 
 ```python
-class AwsGravitonBackend(PrismBackend):
+class AwsGravitonBackend(NebulaBackend):
     """AWS Graviton-specific implementation"""
     # ARM-optimized implementations of backend interface
     
-class AwsNeuronBackend(PrismBackend):
+class AwsNeuronBackend(NebulaBackend):
     """AWS Trainium/Inferentia implementation using Neuron SDK"""
     def __init__(self, device_type: str = "auto"):
         """Initialize with specific device type or auto-detect"""
@@ -226,7 +226,7 @@ class AwsNeuronBackend(PrismBackend):
 ### 4.3 NVIDIA CUDA Backend Implementation
 
 ```python
-class NvidiaCudaBackend(PrismBackend):
+class NvidiaCudaBackend(NebulaBackend):
     """NVIDIA CUDA implementation"""
     def __init__(self, device_id: int = 0):
         """Initialize with specific GPU or default"""
@@ -251,17 +251,17 @@ class BackendRegistry:
         self.backends = {}
         self.capabilities = {}
         
-    def register_backend(self, name: str, backend_factory: Callable[[], PrismBackend]):
+    def register_backend(self, name: str, backend_factory: Callable[[], NebulaBackend]):
         """Register a new backend"""
         self.backends[name] = backend_factory
         
-    def get_backend(self, name: str = "auto") -> PrismBackend:
+    def get_backend(self, name: str = "auto") -> NebulaBackend:
         """Get backend by name or auto-select optimal backend"""
         if name == "auto":
             return self._select_optimal_backend()
         return self.backends[name]()
         
-    def _select_optimal_backend(self) -> PrismBackend:
+    def _select_optimal_backend(self) -> NebulaBackend:
         """Select optimal backend based on available hardware and workload"""
         # Detect available hardware
         # Consider workload characteristics
@@ -273,14 +273,14 @@ class BackendRegistry:
 
 ### 5.1 Hardware-Specific Kernel Optimization
 
-Prism supports multiple optimization paths for critical kernels:
+Nebula supports multiple optimization paths for critical kernels:
 
 ```python
 # Automatically optimized for target hardware
 @sm.kernel
 def basic_alignment_kernel(sequences, reference, results):
     # Generic implementation that works on all backends
-    # Prism internally maps to hardware-specific optimizations
+    # Nebula internally maps to hardware-specific optimizations
     # ...
 
 # Explicit optimizations for specific hardware
@@ -370,7 +370,7 @@ result = executor.run(genomic_pipeline, input_data)
 
 ### 6.1 Capability Discovery and Versioning
 
-Prism implements comprehensive hardware capability detection and version management:
+Nebula implements comprehensive hardware capability detection and version management:
 
 ```python
 # Capability detection API
@@ -399,7 +399,7 @@ def basic_kernel(data):
 
 ### 6.2 Abstract Hardware Description Language
 
-Prism uses a declarative format for describing hardware capabilities:
+Nebula uses a declarative format for describing hardware capabilities:
 
 ```yaml
 # hardware_description.yaml
@@ -429,7 +429,7 @@ features:
 
 ### 6.3 Adaptive Algorithmic Selection
 
-Prism automatically selects optimal algorithms based on hardware capabilities:
+Nebula automatically selects optimal algorithms based on hardware capabilities:
 
 ```python
 # Algorithm family with hardware-specific implementations
@@ -543,9 +543,9 @@ algorithm_database = {
 
 ## 9. Comparative Positioning
 
-### 9.1 Prism vs. CUDA
+### 9.1 Nebula vs. CUDA
 
-| Aspect | CUDA | Prism |
+| Aspect | CUDA | Nebula |
 |--------|------|--------|
 | Hardware Support | NVIDIA GPUs only | AWS Silicon + NVIDIA GPUs + future hardware |
 | Programming Model | CUDA C/C++ with Python bindings | Multi-language support (Python, C/C++, Fortran, Julia) |
@@ -554,9 +554,9 @@ algorithm_database = {
 | Workload Optimization | Manual | Automatic + manual tuning options |
 | Hardware Evolution | Tied to NVIDIA roadmap | Adaptable to multiple hardware paths |
 
-### 9.2 Prism vs. Specialized Frameworks
+### 9.2 Nebula vs. Specialized Frameworks
 
-| Aspect | Specialized Frameworks | Prism |
+| Aspect | Specialized Frameworks | Nebula |
 |--------|------------------------|--------|
 | Domain Coverage | Single domain (genomics, chemistry, etc.) | Multi-domain integration |
 | Hardware Support | Often limited to CPU or single accelerator | Multiple hardware platforms |
@@ -567,7 +567,7 @@ algorithm_database = {
 
 ## 10. Conclusion
 
-The pluggable backend architecture transforms Prism from an AWS Silicon-specific framework into a comprehensive cross-platform scientific computing solution. By supporting both AWS Silicon and NVIDIA CUDA (with potential for further expansion), Prism addresses the diverse needs of the scientific computing community while providing a stable, future-proof programming model.
+The pluggable backend architecture transforms Nebula from an AWS Silicon-specific framework into a comprehensive cross-platform scientific computing solution. By supporting both AWS Silicon and NVIDIA CUDA (with potential for further expansion), Nebula addresses the diverse needs of the scientific computing community while providing a stable, future-proof programming model.
 
 This architecture enables:
 
@@ -576,4 +576,4 @@ This architecture enables:
 3. **Performance Optimization:** Specialized implementations for each hardware platform
 4. **Practical Adoption Path:** Gradual migration and mixed-hardware environments
 
-By creating a truly unified scientific computing platform that spans diverse hardware architectures, Prism eliminates the fragmentation that has historically plagued scientific software development and enables researchers to focus on science rather than hardware-specific optimizations.
+By creating a truly unified scientific computing platform that spans diverse hardware architectures, Nebula eliminates the fragmentation that has historically plagued scientific software development and enables researchers to focus on science rather than hardware-specific optimizations.

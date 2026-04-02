@@ -1,5 +1,5 @@
 """
-Genomics domain-specific library for Prism.
+Genomics domain-specific library for Nebula.
 """
 
 from typing import List, Dict, Any, Optional, Tuple, Union

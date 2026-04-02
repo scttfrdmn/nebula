@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Example usage of AWS Graviton devices with Prism framework.
+Example usage of AWS Graviton devices with Nebula framework.
 
 This script demonstrates how to work with different Graviton versions
 and use the device context manager to switch between them.
@@ -9,7 +9,7 @@ and use the device context manager to switch between them.
 import numpy as np
 import time
 
-import src as prism
+import src as nebula
 from src.backends.graviton import (
     GravitonDevice,
     Graviton3Device,
@@ -101,14 +101,14 @@ def vector_addition_benchmark(device, size=10000000, iterations=5):
 
 def main():
     """Main function to demonstrate Graviton device usage."""
-    print("=== AWS Graviton Example with Prism Framework ===\n")
+    print("=== AWS Graviton Example with Nebula Framework ===\n")
     
     # Get default device
-    default_device = prism.get_active_device()
+    default_device = nebula.get_active_device()
     print_device_info(default_device, "Default Device")
     
     # Use context manager to switch to Graviton 3
-    with prism.graviton3() as g3:
+    with nebula.graviton3() as g3:
         print_device_info(g3, "Graviton 3")
         vector_addition_benchmark(g3)
         
@@ -117,7 +117,7 @@ def main():
         print(f"SVE Configuration: {sve_config}\n")
     
     # Use context manager to switch to Graviton 3E
-    with prism.graviton3e() as g3e:
+    with nebula.graviton3e() as g3e:
         print_device_info(g3e, "Graviton 3E")
         vector_addition_benchmark(g3e)
         
@@ -129,7 +129,7 @@ def main():
         vector_addition_benchmark(g3e)
     
     # Use context manager to switch to Graviton 4
-    with prism.graviton4() as g4:
+    with nebula.graviton4() as g4:
         print_device_info(g4, "Graviton 4")
         vector_addition_benchmark(g4)
         
@@ -144,7 +144,7 @@ def main():
     
     # Loop through all Graviton versions
     for version in [1, 2, 3, "3E", 4]:
-        with prism.graviton(version=version) as device:
+        with nebula.graviton(version=version) as device:
             name = f"Graviton {version}"
             print_device_info(device, name)
             

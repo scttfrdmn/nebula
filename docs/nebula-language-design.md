@@ -1,8 +1,8 @@
-# PRISM Language Ecosystem: Practical Multi-Language Design
+# NEBULA Language Ecosystem: Practical Multi-Language Design
 
 ## 1. Executive Summary
 
-This document outlines a practical language ecosystem design for PRISM (Parallel Research Infrastructure for Scientific Multiprocessing), a framework for scientific computing on AWS Silicon (Graviton, Trainium, and Inferentia) and beyond. The design prioritizes:
+This document outlines a practical language ecosystem design for NEBULA (Parallel Research Infrastructure for Scientific Multiprocessing), a framework for scientific computing on AWS Silicon (Graviton, Trainium, and Inferentia) and beyond. The design prioritizes:
 
 1. **Multi-Language Support**: Meeting scientific domains where they are by supporting C/C++, Python, Fortran, Julia, and Rust
 2. **Layered API Design**: Providing appropriate abstraction levels for both performance engineers and domain scientists
@@ -41,7 +41,7 @@ The resulting ecosystem enables diverse scientific domains to leverage AWS Silic
 
 ### 3.1 LLVM Integration Strategy
 
-LLVM provides the ideal foundation for PRISM language implementation through:
+LLVM provides the ideal foundation for NEBULA language implementation through:
 
 #### 3.1.1 Core Architecture
 
@@ -55,7 +55,7 @@ LLVM provides the ideal foundation for PRISM language implementation through:
       │           │           │           │           │
       ▼           ▼           ▼           ▼           ▼
 ┌───────────────────────────────────────────────────────────┐
-│              PRISM Extended LLVM IR (PXIR)                │
+│              NEBULA Extended LLVM IR (PXIR)                │
 └───────────────────────────────────┬───────────────────────┘
                                     │
                                     ▼
@@ -108,7 +108,7 @@ LLVM provides the ideal foundation for PRISM language implementation through:
 
 ## 4. Layered API Design
 
-PRISM provides multiple abstraction layers to serve different user needs:
+NEBULA provides multiple abstraction layers to serve different user needs:
 
 ### 4.1 Core Layer (Level 0)
 
@@ -116,18 +116,18 @@ The lowest-level interface, for hardware experts and library developers:
 
 ```c++
 // C++ Core Layer Example - Explicit control over hardware resources
-prism::Buffer deviceBuffer = prism::allocateBuffer(device, 1024 * sizeof(float));
-prism::copyToDevice(hostData, deviceBuffer, 1024 * sizeof(float));
+nebula::Buffer deviceBuffer = nebula::allocateBuffer(device, 1024 * sizeof(float));
+nebula::copyToDevice(hostData, deviceBuffer, 1024 * sizeof(float));
 
-prism::Kernel kernel = prism::compileKernel(device, "my_kernel.pxir");
-prism::KernelLaunchParams params;
+nebula::Kernel kernel = nebula::compileKernel(device, "my_kernel.pxir");
+nebula::KernelLaunchParams params;
 params.gridDim = {64, 1, 1};
 params.blockDim = {256, 1, 1};
 params.sharedMemBytes = 4096;
 
-prism::Stream stream = prism::createStream(device);
-prism::launchKernel(kernel, params, {deviceBuffer}, stream);
-prism::synchronizeStream(stream);
+nebula::Stream stream = nebula::createStream(device);
+nebula::launchKernel(kernel, params, {deviceBuffer}, stream);
+nebula::synchronizeStream(stream);
 ```
 
 ### 4.2 Standard Layer (Level 1)
@@ -136,7 +136,7 @@ Mid-level interface for computationally-aware scientists:
 
 ```python
 # Python Standard Layer Example - Hardware-aware but higher-level
-import prism as pr
+import nebula as pr
 
 # Automatic resource management with explicit kernel control
 device = pr.Device()
@@ -161,7 +161,7 @@ High-level, domain-specific interfaces for scientists:
 ```fortran
 ! Fortran Domain Layer Example for Climate Science
 program climate_simulation
-    use prism_climate
+    use nebula_climate
     
     ! High-level domain concepts
     type(pr_climate_model) :: model
@@ -181,7 +181,7 @@ end program
 
 ### 5.1 Prioritized Languages
 
-Prism will implement language support in phases based on scientific domain needs:
+Nebula will implement language support in phases based on scientific domain needs:
 
 #### Phase 1: Foundation (0-6 months)
 - C/C++ (Core systems, performance-critical libraries)
@@ -229,7 +229,7 @@ Prism will implement language support in phases based on scientific domain needs
 
 ```python
 # Python Genomics Library
-import prism.genomics as prg
+import nebula.genomics as prg
 
 # High-level sequence analysis
 variants = prg.call_variants(
@@ -250,8 +250,8 @@ def custom_variant_filter(variants, min_quality=30):
 
 ```cpp
 // C++ Chemistry Library
-#include <prism/chemistry.hpp>
-namespace prc = prism::chemistry;
+#include <nebula/chemistry.hpp>
+namespace prc = nebula::chemistry;
 
 // High-level quantum chemistry simulation
 prc::Molecule molecule = prc::readXYZ("molecule.xyz");
@@ -269,7 +269,7 @@ prc::ElectronicStructure result = prc::runHF(molecule, basis, options);
 ```fortran
 ! Fortran Fluid Dynamics Library
 program cfd_simulation
-    use prism_cfd
+    use nebula_cfd
     
     ! Problem setup
     type(pr_cfd_mesh) :: mesh
@@ -291,11 +291,11 @@ end program
 
 ### 7.1 Memory and Data Exchange
 
-PRISM will provide standardized data exchange formats:
+NEBULA will provide standardized data exchange formats:
 
 ```python
 # Python code producing data
-import prism as pr
+import nebula as pr
 result_data = run_python_computation()
 
 # Export for use in other languages
@@ -304,8 +304,8 @@ pr.export_data(result_data, "shared_data", format="prdata")
 
 ```cpp
 // C++ code consuming the data
-#include <prism/core.hpp>
-namespace pr = prism;
+#include <nebula/core.hpp>
+namespace pr = nebula;
 
 // Import data from Python computation
 pr::Data shared_data = pr::importData("shared_data");
@@ -314,12 +314,12 @@ run_cpp_computation(shared_data);
 
 ### 7.2 Cross-Language Kernels
 
-PRISM will enable kernels written in one language to be used from another:
+NEBULA will enable kernels written in one language to be used from another:
 
 ```fortran
 ! Fortran kernel implementation
 module my_kernels
-    use prism_core
+    use nebula_core
     
     ! Export this kernel for use in other languages
     attributes(global) subroutine vector_add(a, b, c, n)
@@ -338,10 +338,10 @@ end module
 
 ```julia
 # Julia code using the Fortran kernel
-using PRISM
+using NEBULA
 
 # Load kernel from compiled Fortran module
-vector_add = PRISM.load_external_kernel("my_kernels", "vector_add")
+vector_add = NEBULA.load_external_kernel("my_kernels", "vector_add")
 
 # Use it with Julia arrays
 a = rand(1000)
@@ -354,10 +354,10 @@ vector_add[10, 100](a, b, c, length(a))
 
 ### 7.3 Unified Build System
 
-PRISM will provide a unified build system supporting multiple languages:
+NEBULA will provide a unified build system supporting multiple languages:
 
 ```yaml
-# prism.yaml - Multi-language project configuration
+# nebula.yaml - Multi-language project configuration
 name: climate_analysis
 version: 1.0.0
 
@@ -375,8 +375,8 @@ components:
     source: src/cpp
     
 dependencies:
-  - prism-core>=1.0.0
-  - prism-climate>=0.5.0
+  - nebula-core>=1.0.0
+  - nebula-climate>=0.5.0
   
 build:
   - target: aws-inf2
@@ -410,7 +410,7 @@ build:
 
 ### 9.1 AWS Silicon-Specific LLVM Features
 
-To practically leverage LLVM for PRISM, we will implement:
+To practically leverage LLVM for NEBULA, we will implement:
 
 1. **Hardware-Specific Intrinsics**:
    - Custom LLVM intrinsics for Trainium matrix operations
@@ -430,7 +430,7 @@ To practically leverage LLVM for PRISM, we will implement:
 ### 9.2 Extended LLVM IR Example
 
 ```llvm
-; LLVM IR with PRISM extensions for matrix multiplication on Trainium
+; LLVM IR with NEBULA extensions for matrix multiplication on Trainium
 define void @matrix_multiply(%pr.matrix* %A, %pr.matrix* %B, %pr.matrix* %C) {
 entry:
   ; Load matrix metadata
@@ -473,6 +473,6 @@ Using LLVM provides several immediate practical benefits:
 
 ## 10. Conclusion
 
-The PRISM language ecosystem design prioritizes practical multi-language support through a layered API approach built on LLVM infrastructure. By meeting scientific domains where they are—supporting C/C++, Python, Fortran, Julia, and Rust—PRISM enables diverse scientific communities to leverage AWS Silicon's unique advantages without disruptive workflow changes.
+The NEBULA language ecosystem design prioritizes practical multi-language support through a layered API approach built on LLVM infrastructure. By meeting scientific domains where they are—supporting C/C++, Python, Fortran, Julia, and Rust—NEBULA enables diverse scientific communities to leverage AWS Silicon's unique advantages without disruptive workflow changes.
 
 This design balances immediate implementation feasibility with comprehensive scientific domain coverage, creating a foundation for scientific computing on AWS Silicon that can evolve with both hardware capabilities and scientific needs.

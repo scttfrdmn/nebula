@@ -3,7 +3,7 @@ Tests for the genomics module.
 """
 
 import pytest
-from prism.domains.genomics import SequenceData, read_fastq, read_fasta, align, call_variants
+from nebula.domains.genomics import SequenceData, read_fastq, read_fasta, align, call_variants
 
 
 def test_sequence_data():

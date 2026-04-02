@@ -1,6 +1,6 @@
 # Graviton Backend Implementation Summary
 
-This document summarizes the implementation of AWS Graviton backend support in the Prism framework.
+This document summarizes the implementation of AWS Graviton backend support in the Nebula framework.
 
 ## Overview
 
@@ -39,7 +39,7 @@ The implementation provides comprehensive support for all AWS Graviton processor
 ### Using the Context Manager API
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Using specialized context managers
 with pr.graviton3e() as device:
@@ -57,7 +57,7 @@ with pr.device("aws.graviton", version=4) as device:
 ### Hardware-Specific Optimizations
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Graviton 3E optimizations
 with pr.graviton3e() as device:
@@ -84,7 +84,7 @@ with pr.graviton4() as device:
 ### Selecting Optimal Device for Workload
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Create optimal device for HPC workload
 device = pr.create_optimal_device(

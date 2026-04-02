@@ -1,10 +1,10 @@
 # Low-Level Backend Architecture
 
-This document describes the architecture of the low-level backends in the Prism framework, including the Assembly and C/C++ backends for high-performance computing.
+This document describes the architecture of the low-level backends in the Nebula framework, including the Assembly and C/C++ backends for high-performance computing.
 
 ## Overview
 
-The Prism framework provides multiple levels of abstractions for hardware-specific optimizations:
+The Nebula framework provides multiple levels of abstractions for hardware-specific optimizations:
 
 1. **High-Level Device Abstractions**: Hardware-specific devices (Apple Silicon, AWS Graviton, etc.)
 2. **Low-Level Computational Backends**: Assembly and C/C++ backends for optimized numerical operations
@@ -16,7 +16,7 @@ This tiered approach enables both ease of use and maximum performance by allowin
 
 ```
 +----------------------------------------+
-|           Prism Framework              |
+|           Nebula Framework              |
 +----------------------------------------+
             |         |
             v         v
@@ -113,7 +113,7 @@ When an operation is executed, the framework selects the most appropriate backen
 4. **User Preference**: Explicit backend selection through context managers
 
 The selection logic follows this sequence:
-1. If a specific backend is requested via context manager (`with prism.use_backend("assembly")`), use it
+1. If a specific backend is requested via context manager (`with nebula.use_backend("assembly")`), use it
 2. Look for backends that support the operation
 3. Filter for backends optimized for the current architecture
 4. Choose the backend with the best expected performance for the operation size and type
@@ -184,4 +184,4 @@ Planned enhancements to the backend architecture:
 
 ## Conclusion
 
-The low-level backend architecture in Prism provides a powerful foundation for high-performance computing across different processor architectures. By combining hardware-specific optimizations with a flexible backend system, it can achieve excellent performance while maintaining a clean, user-friendly API.
+The low-level backend architecture in Nebula provides a powerful foundation for high-performance computing across different processor architectures. By combining hardware-specific optimizations with a flexible backend system, it can achieve excellent performance while maintaining a clean, user-friendly API.

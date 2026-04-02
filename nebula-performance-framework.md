@@ -1,10 +1,10 @@
-# PRISM Performance Testing Framework: Comprehensive Benchmarking Strategy
+# NEBULA Performance Testing Framework: Comprehensive Benchmarking Strategy
 
 ## 1. Executive Summary
 
-This document outlines a comprehensive performance testing framework for PRISM (Parallel Research Infrastructure for Scientific Multiprocessing). The framework is designed to rigorously evaluate PRISM's performance across diverse hardware platforms, scientific domains, and workloads, providing objective comparisons with existing solutions including native CUDA implementations and domain-specific libraries.
+This document outlines a comprehensive performance testing framework for NEBULA (Parallel Research Infrastructure for Scientific Multiprocessing). The framework is designed to rigorously evaluate NEBULA's performance across diverse hardware platforms, scientific domains, and workloads, providing objective comparisons with existing solutions including native CUDA implementations and domain-specific libraries.
 
-Performance measurement and validation are critical to PRISM's success and adoption for several reasons:
+Performance measurement and validation are critical to NEBULA's success and adoption for several reasons:
 - **Justifying adoption**: Scientific users need compelling evidence of performance benefits to justify transitioning from established tools
 - **Identifying optimizations**: Systematic performance analysis reveals optimization opportunities
 - **Hardware selection guidance**: Comparative data helps users select optimal hardware for specific workloads
@@ -18,7 +18,7 @@ The proposed framework combines microbenchmarks, domain-specific benchmarks, and
 
 ```
 ┌───────────────────────────────────────────────────────────┐
-│              PRISM Performance Testing Framework           │
+│              NEBULA Performance Testing Framework           │
 └───────────────────────────────┬───────────────────────────┘
                                 │
     ┌───────────────────────────┼───────────────────────────┐
@@ -91,8 +91,8 @@ A robust system for running benchmarks across diverse hardware environments:
 
 #### 2.3.3 Implementation Variants
 For each benchmark, testing multiple implementations:
-- **PRISM Default**: Standard PRISM implementation with default settings
-- **PRISM Optimized**: PRISM with framework-specific optimizations
+- **NEBULA Default**: Standard NEBULA implementation with default settings
+- **NEBULA Optimized**: NEBULA with framework-specific optimizations
 - **Native CUDA**: Direct CUDA implementation (baseline for GPU comparison)
 - **Domain Library**: Implementation using domain-specific libraries (baseline for domain experts)
 - **CPU Reference**: Optimized CPU implementation
@@ -156,7 +156,7 @@ Comprehensive analysis infrastructure for interpreting benchmark results:
 ### 4.1 Microbenchmark Example: Matrix Multiplication
 
 ```python
-import prism.benchmark as prbench
+import nebula.benchmark as prbench
 import numpy as np
 
 # Define benchmark
@@ -171,15 +171,15 @@ sizes = [(1024, 1024, 1024), (2048, 2048, 2048), (4096, 4096, 4096)]
 
 # Add implementations to test
 matmul_bench.add_implementation(
-    name="prism-default",
-    module="prism.linalg",
+    name="nebula-default",
+    module="nebula.linalg",
     function="matmul",
     args={}
 )
 
 matmul_bench.add_implementation(
-    name="prism-optimized",
-    module="prism.linalg",
+    name="nebula-optimized",
+    module="nebula.linalg",
     function="matmul",
     args={"optimization": "high", "precision": "mixed"}
 )
@@ -220,7 +220,7 @@ prbench.register(matmul_bench)
 ### 4.2 Domain Benchmark Example: Genomic Sequence Alignment
 
 ```python
-import prism.benchmark as prbench
+import nebula.benchmark as prbench
 
 # Define benchmark
 alignment_bench = prbench.Benchmark(
@@ -231,15 +231,15 @@ alignment_bench = prbench.Benchmark(
 
 # Define implementations
 alignment_bench.add_implementation(
-    name="prism-default",
-    module="prism.genomics",
+    name="nebula-default",
+    module="nebula.genomics",
     function="align_sequences",
     args={"algorithm": "smith-waterman"}
 )
 
 alignment_bench.add_implementation(
-    name="prism-optimized",
-    module="prism.genomics",
+    name="nebula-optimized",
+    module="nebula.genomics",
     function="align_sequences",
     args={"algorithm": "smith-waterman", "optimization": "inferentia"}
 )
@@ -286,7 +286,7 @@ prbench.register(alignment_bench)
 ### 4.3 Application Benchmark Example: Molecular Dynamics Simulation
 
 ```python
-import prism.benchmark as prbench
+import nebula.benchmark as prbench
 
 # Define benchmark
 md_bench = prbench.Benchmark(
@@ -297,15 +297,15 @@ md_bench = prbench.Benchmark(
 
 # Add implementations
 md_bench.add_implementation(
-    name="prism-default",
-    module="prism.chemistry.md",
+    name="nebula-default",
+    module="nebula.chemistry.md",
     function="simulate",
     args={"force_field": "amber14", "integrator": "velocity-verlet"}
 )
 
 md_bench.add_implementation(
-    name="prism-optimized",
-    module="prism.chemistry.md",
+    name="nebula-optimized",
+    module="nebula.chemistry.md",
     function="simulate",
     args={
         "force_field": "amber14", 
@@ -428,7 +428,7 @@ prbench.register(md_bench)
 
 1. **Repository Integration**:
    - Benchmark code stored in version-controlled repository
-   - CI triggers on code changes to PRISM or benchmark suite
+   - CI triggers on code changes to NEBULA or benchmark suite
    - Automated testing on fixed reference hardware
 
 2. **Nightly Comprehensive Testing**:
@@ -468,9 +468,9 @@ prbench.register(md_bench)
 │ Implementation    │ Performance │ Energy     │ Development│ Cost       │
 │                   │ (rel. %)    │ Efficiency │ Effort     │ Efficiency │
 ├───────────────────┼─────────────┼────────────┼────────────┼────────────┤
-│ PRISM Default     │             │            │            │            │
+│ NEBULA Default     │             │            │            │            │
 ├───────────────────┼─────────────┼────────────┼────────────┼────────────┤
-│ PRISM Optimized   │             │            │            │            │
+│ NEBULA Optimized   │             │            │            │            │
 ├───────────────────┼─────────────┼────────────┼────────────┼────────────┤
 │ Native CUDA       │             │            │            │            │
 ├───────────────────┼─────────────┼────────────┼────────────┼────────────┤
@@ -510,7 +510,7 @@ For each scientific domain, identify:
 - **Scaling Limits**: Where performance scaling breaks down
 - **Cost-Benefit Analysis**: Performance improvement vs. cost increase
 
-## 8. Expected PRISM Performance Advantages
+## 8. Expected NEBULA Performance Advantages
 
 ### 8.1 Key Performance Differentiators
 
@@ -534,7 +534,7 @@ For each scientific domain, identify:
 
 For each scientific domain, we expect different performance characteristics:
 
-| Domain | Expected Performance Profile | Key PRISM Advantage |
+| Domain | Expected Performance Profile | Key NEBULA Advantage |
 |--------|------------------------------|---------------------|
 | Genomics | Strong on Inferentia, competitive with GPU for alignment | Pattern matching acceleration |
 | Molecular Dynamics | 80-90% of GPU performance with better scaling | Force calculation optimization |
@@ -597,7 +597,7 @@ Tools for users to:
 
 ## 11. Conclusion
 
-A comprehensive performance testing framework is essential to establishing PRISM's credibility, guiding its development, and demonstrating its value proposition to the scientific computing community. By rigorously measuring and comparing performance across implementations, hardware platforms, and scientific domains, we can both validate PRISM's benefits and identify areas for improvement.
+A comprehensive performance testing framework is essential to establishing NEBULA's credibility, guiding its development, and demonstrating its value proposition to the scientific computing community. By rigorously measuring and comparing performance across implementations, hardware platforms, and scientific domains, we can both validate NEBULA's benefits and identify areas for improvement.
 
 The proposed framework goes beyond simple benchmarking to create a complete performance evaluation ecosystem that provides:
 - **Objective Comparisons**: Standardized metrics and methodologies
@@ -605,4 +605,4 @@ The proposed framework goes beyond simple benchmarking to create a complete perf
 - **Decision Support**: Hardware selection and configuration guidance
 - **Continuous Improvement**: Performance regression detection and historical tracking
 
-Through this framework, we can convincingly demonstrate PRISM's unique value: providing accessible high-performance scientific computing across diverse hardware platforms without sacrificing performance for ease of use.
+Through this framework, we can convincingly demonstrate NEBULA's unique value: providing accessible high-performance scientific computing across diverse hardware platforms without sacrificing performance for ease of use.

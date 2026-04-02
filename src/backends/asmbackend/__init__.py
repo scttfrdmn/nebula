@@ -1,5 +1,5 @@
 """
-Assembly backend for the Prism framework.
+Assembly backend for the Nebula framework.
 
 This module provides backends for generating, assembling, and executing
 architecture-specific assembly code for ARM and x86_64 processors.

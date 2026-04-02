@@ -1,5 +1,5 @@
 """
-Example of using the low-level backend integration in the Prism framework.
+Example of using the low-level backend integration in the Nebula framework.
 
 This example demonstrates:
 1. Using the low-level backend registry
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 # Add project root to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# Import Prism framework components
+# Import Nebula framework components
 from src.core.lowlevel import (
     registry,
     get_optimal_backend_for_operation,
@@ -69,7 +69,7 @@ def benchmark_vector_addition():
                     result = a + b
                     end = time.time()
                 else:
-                    # Benchmark Prism backend
+                    # Benchmark Nebula backend
                     start = time.time()
                     result = vector_add(a, b, backend=backend)
                     end = time.time()
@@ -147,7 +147,7 @@ def benchmark_matrix_multiplication():
                     result = np.matmul(a, b)
                     end = time.time()
                 else:
-                    # Benchmark Prism backend
+                    # Benchmark Nebula backend
                     start = time.time()
                     result = matrix_multiply(a, b, backend=backend)
                     end = time.time()

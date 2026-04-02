@@ -1,3 +1,3 @@
 """
-Prism utility functions and helper classes.
+Nebula utility functions and helper classes.
 """

@@ -1,10 +1,10 @@
 # Apple Silicon Backend Implementation Plan
 
-This document outlines the implementation plan for adding comprehensive support for Apple Silicon (M-series) processors in the Prism framework.
+This document outlines the implementation plan for adding comprehensive support for Apple Silicon (M-series) processors in the Nebula framework.
 
 ## Overview
 
-Apple Silicon processors represent a significant architectural shift in computing, utilizing a System-on-Chip (SoC) design with unified memory architecture, dedicated accelerators, and custom ARM-based cores. Supporting these processors in Prism will enable high-performance scientific computing on macOS devices, with optimizations for unique hardware features like the Neural Engine, AMX coprocessors, and NEON/advanced vector extensions.
+Apple Silicon processors represent a significant architectural shift in computing, utilizing a System-on-Chip (SoC) design with unified memory architecture, dedicated accelerators, and custom ARM-based cores. Supporting these processors in Nebula will enable high-performance scientific computing on macOS devices, with optimizations for unique hardware features like the Neural Engine, AMX coprocessors, and NEON/advanced vector extensions.
 
 The implementation will cover all Apple Silicon variants:
 - M1, M1 Pro, M1 Max, M1 Ultra
@@ -774,7 +774,7 @@ def apple_silicon(version=None, device_id: int = 0):
     
     Example:
     ```
-    with prism.apple_silicon(version="M1Pro"):
+    with nebula.apple_silicon(version="M1Pro"):
         # Code executed with M1 Pro active
     ```
     
@@ -1098,7 +1098,7 @@ def select_backend(self, workload_type: str, **kwargs) -> Tuple[str, Dict[str, A
 ## Example Usage
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Using the context manager to select a specific Apple Silicon chip
 with pr.m1_pro() as device:
@@ -1168,6 +1168,6 @@ device = pr.create_optimal_device(
 
 ## Conclusion
 
-The Apple Silicon backend implementation will provide Prism users with access to the full suite of Apple's custom ARM-based processors, enabling high-performance scientific computing on macOS platforms. By supporting specialized hardware features like the Neural Engine, AMX coprocessors, and hardware-accelerated ray tracing, the implementation will allow Prism to leverage the unique capabilities of Apple Silicon for scientific workloads.
+The Apple Silicon backend implementation will provide Nebula users with access to the full suite of Apple's custom ARM-based processors, enabling high-performance scientific computing on macOS platforms. By supporting specialized hardware features like the Neural Engine, AMX coprocessors, and hardware-accelerated ray tracing, the implementation will allow Nebula to leverage the unique capabilities of Apple Silicon for scientific workloads.
 
 This implementation plan follows the same architectural approach as the existing AWS Graviton support, ensuring consistency across the framework while adding support for Apple-specific hardware features and optimizations.

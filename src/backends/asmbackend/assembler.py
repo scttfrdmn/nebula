@@ -1,5 +1,5 @@
 """
-Assembly code assembler interface for the Prism framework.
+Assembly code assembler interface for the Nebula framework.
 
 This module provides classes for interfacing with system assemblers
 such as GNU Assembler (as) and LLVM assembler to convert assembly

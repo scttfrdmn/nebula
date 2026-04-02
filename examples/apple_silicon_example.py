@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Example usage of Apple Silicon devices with Prism framework.
+Example usage of Apple Silicon devices with Nebula framework.
 
 This script demonstrates how to work with different Apple Silicon versions
 and use the device context manager to switch between them.
@@ -11,7 +11,7 @@ import time
 import platform
 import os
 
-import src as prism
+import src as nebula
 from src.backends.apple_silicon import (
     AppleSiliconDevice,
     M1Device, M1ProDevice, M1MaxDevice, M1UltraDevice,
@@ -169,7 +169,7 @@ def neural_engine_benchmark(device, size=1000, iterations=5):
 
 def main():
     """Main function to demonstrate Apple Silicon device usage."""
-    print("=== Apple Silicon Example with Prism Framework ===\n")
+    print("=== Apple Silicon Example with Nebula Framework ===\n")
     
     # Check if running on macOS first
     if platform.system() != "Darwin":
@@ -178,7 +178,7 @@ def main():
         os.environ["APPLE_SILICON_VERSION"] = "M1"
     
     # Get default device
-    default_device = prism.get_active_device()
+    default_device = nebula.get_active_device()
     print_device_info(default_device, "Default Device")
     
     # Explicitly create AppleSiliconDevice instance
@@ -191,7 +191,7 @@ def main():
     # Use context manager to switch to M1
     # We might not be running on actual Apple Silicon, so we'll catch exceptions
     try:
-        with prism.m1() as device:
+        with nebula.m1() as device:
             print_device_info(device, "Apple M1")
             vector_addition_benchmark(device, size=1000000)
     except Exception as e:
@@ -199,7 +199,7 @@ def main():
     
     # Use context manager to switch to M2
     try:
-        with prism.m2() as device:
+        with nebula.m2() as device:
             print_device_info(device, "Apple M2")
             vector_addition_benchmark(device, size=1000000)
     except Exception as e:
@@ -207,7 +207,7 @@ def main():
     
     # Use context manager to switch to M3
     try:
-        with prism.m3() as device:
+        with nebula.m3() as device:
             print_device_info(device, "Apple M3")
             
             # Check for ray tracing support
@@ -222,7 +222,7 @@ def main():
     
     # Use context manager to switch to M4
     try:
-        with prism.m4() as device:
+        with nebula.m4() as device:
             print_device_info(device, "Apple M4")
             
             # Run Neural Engine benchmark
@@ -237,10 +237,10 @@ def main():
     
     try:
         variants = [
-            ("M3", prism.m3),
-            ("M3 Pro", prism.m3_pro),
-            ("M3 Max", prism.m3_max),
-            ("M3 Ultra", prism.m3_ultra),
+            ("M3", nebula.m3),
+            ("M3 Pro", nebula.m3_pro),
+            ("M3 Max", nebula.m3_max),
+            ("M3 Ultra", nebula.m3_ultra),
         ]
         
         for name, context_manager in variants:
@@ -257,7 +257,7 @@ def main():
     
     # For inference workloads
     try:
-        inference_device = prism.create_optimal_device(
+        inference_device = nebula.create_optimal_device(
             workload_type="inference",
             batch_size=32,
             precision="fp16"
@@ -268,7 +268,7 @@ def main():
     
     # For ray tracing workloads
     try:
-        ray_tracing_device = prism.create_optimal_device(
+        ray_tracing_device = nebula.create_optimal_device(
             workload_type="custom_logic",
             ray_tracing=True
         )

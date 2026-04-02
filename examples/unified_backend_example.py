@@ -1,5 +1,5 @@
 """
-Unified example of using low-level backends in the Prism framework.
+Unified example of using low-level backends in the Nebula framework.
 
 This example demonstrates:
 1. Using the backend registry to discover available backends
@@ -18,8 +18,8 @@ import matplotlib.pyplot as plt
 # Add project root to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# Import Prism framework components
-import src as prism
+# Import Nebula framework components
+import src as nebula
 from src.backends import get_backend_registry
 from src.core.lowlevel import vector_add, matrix_multiply
 
@@ -144,7 +144,7 @@ def benchmark_vector_addition():
             else:
                 # Use the backend through our core operations
                 try:
-                    with prism.use_backend(backend):
+                    with nebula.use_backend(backend):
                         start = time.time()
                         result = vector_add(a, b)
                         end = time.time()
@@ -231,7 +231,7 @@ def benchmark_matrix_multiplication():
             else:
                 # Use the backend through our core operations
                 try:
-                    with prism.use_backend(backend):
+                    with nebula.use_backend(backend):
                         start = time.time()
                         result = matrix_multiply(a, b)
                         end = time.time()
@@ -332,7 +332,7 @@ def hardware_specific_optimizations():
             # Try using Apple-specific context if available
             try:
                 backend_name = "m1"  # Default to M1, works on all Apple Silicon
-                with prism.use_backend(backend_name):
+                with nebula.use_backend(backend_name):
                     print(f"Using {backend_name} backend for matrix multiplication...")
                     start = time.time()
                     result = matrix_multiply(a, b)
@@ -360,7 +360,7 @@ def hardware_specific_optimizations():
             
             # Try using ARM-specific context
             try:
-                with prism.use_backend("assembly"):
+                with nebula.use_backend("assembly"):
                     print("Using assembly backend with ARM NEON/SVE optimizations...")
                     
                     # Vector addition with ARM optimizations
@@ -394,7 +394,7 @@ def hardware_specific_optimizations():
         
         # Try using x86_64-specific optimizations
         try:
-            with prism.use_backend("c"):
+            with nebula.use_backend("c"):
                 print("Using C/C++ backend with x86_64 optimizations (AVX/AVX2/AVX-512)...")
                 
                 # Matrix multiplication with x86_64 optimizations
@@ -426,7 +426,7 @@ def hardware_specific_optimizations():
 
 def main():
     """Main function to run the example."""
-    print("Prism Framework - Unified Backend Example")
+    print("Nebula Framework - Unified Backend Example")
     print("========================================")
     
     # List available backends

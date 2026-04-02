@@ -1,5 +1,5 @@
 """
-Runtime execution for C/C++ code in the Prism framework.
+Runtime execution for C/C++ code in the Nebula framework.
 
 This module provides classes for loading and executing compiled C/C++
 code as dynamically loaded libraries using ctypes.

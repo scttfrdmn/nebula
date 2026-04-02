@@ -3,7 +3,7 @@ Tests for the device module.
 """
 
 import pytest
-from prism.core.device import Device, get_device, get_available_devices
+from nebula.core.device import Device, get_device, get_available_devices
 
 
 def test_device_initialization():

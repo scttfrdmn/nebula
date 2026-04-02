@@ -1,5 +1,5 @@
 """
-C/C++ code generation for the Prism framework.
+C/C++ code generation for the Nebula framework.
 
 This module provides classes for generating optimized C/C++ code
 for different processor architectures.

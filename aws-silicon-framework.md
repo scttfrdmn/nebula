@@ -245,11 +245,11 @@ Horizontal scaling changes the cost-performance equation significantly. Here we 
 | Population Study | 100 samples | 500 samples | $~3.2M (8 systems) | $~2.4M (18 partial systems) | 25% savings |
 | National Project | 500 samples | 2000 samples | $~12.8M (32 systems) | $~10.5M (80 partial systems) | 18% savings |
 
-**Analysis**: The more granular scaling of AWS Silicon enables significant capital expenditure savings during growth phases. This advantage is most pronounced for smaller organizations and early growth stages, where partial system deployments can meet incremental capacity needs without requiring full H100 system investments.# PRISM: Parallel Research Infrastructure for Scientific Multiprocessing
+**Analysis**: The more granular scaling of AWS Silicon enables significant capital expenditure savings during growth phases. This advantage is most pronounced for smaller organizations and early growth stages, where partial system deployments can meet incremental capacity needs without requiring full H100 system investments.# NEBULA: Parallel Research Infrastructure for Scientific Multiprocessing
 
 ## Executive Summary
 
-This document proposes PRISM (Parallel Research Infrastructure for Scientific Multiprocessing), a general-purpose computing framework for AWS's custom silicon (Graviton, Trainium, and Inferentia) that enables acceleration of scientific workloads beyond the chips' original AI/ML focus. Inspired by CUDA's transformation of GPU computing, PRISM aims to unlock the architectural advantages of AWS silicon for domains including genomics, computational chemistry, physics, and climate science. We outline the technical foundation, implementation strategy, and domain-specific applications, with an initial focus on genomic computing as a proof of concept.
+This document proposes NEBULA (Parallel Research Infrastructure for Scientific Multiprocessing), a general-purpose computing framework for AWS's custom silicon (Graviton, Trainium, and Inferentia) that enables acceleration of scientific workloads beyond the chips' original AI/ML focus. Inspired by CUDA's transformation of GPU computing, NEBULA aims to unlock the architectural advantages of AWS silicon for domains including genomics, computational chemistry, physics, and climate science. We outline the technical foundation, implementation strategy, and domain-specific applications, with an initial focus on genomic computing as a proof of concept.
 
 ## 1. Vision and Objectives
 

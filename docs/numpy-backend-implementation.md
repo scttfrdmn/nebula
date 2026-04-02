@@ -1,30 +1,30 @@
-# NumPy Backend Implementation for Prism Framework
+# NumPy Backend Implementation for Nebula Framework
 
 ## Overview
 
-This document outlines the approach for implementing NumPy backends within the Prism framework, enabling seamless integration with NumPy's optimized numerical operations while leveraging the hardware-specific optimizations of the Prism framework.
+This document outlines the approach for implementing NumPy backends within the Nebula framework, enabling seamless integration with NumPy's optimized numerical operations while leveraging the hardware-specific optimizations of the Nebula framework.
 
 ## Background
 
-Prism is designed as a cross-platform scientific computing framework with explicit support for various hardware backends, particularly AWS Silicon (Graviton, Trainium, and Inferentia). By implementing NumPy backends, we can:
+Nebula is designed as a cross-platform scientific computing framework with explicit support for various hardware backends, particularly AWS Silicon (Graviton, Trainium, and Inferentia). By implementing NumPy backends, we can:
 
 1. Leverage NumPy's existing optimized implementations for common numerical operations
 2. Provide familiar interfaces for scientists and engineers already using NumPy
 3. Benefit from NumPy's hardware optimizations (MKL, OpenBLAS, etc.)
-4. Enable performance comparisons between custom Prism implementations and NumPy
+4. Enable performance comparisons between custom Nebula implementations and NumPy
 
 ## Architecture
 
-The implementation follows Prism's pluggable backend architecture, with the following components:
+The implementation follows Nebula's pluggable backend architecture, with the following components:
 
 ### 1. NumpyBackend Class
 
-A new backend class that implements the standard Prism backend interface but delegates operations to NumPy implementations.
+A new backend class that implements the standard Nebula backend interface but delegates operations to NumPy implementations.
 
 ```python
 # src/backends/numpy/backend.py
 class NumpyBackend:
-    """NumPy backend implementation for Prism."""
+    """NumPy backend implementation for Nebula."""
     
     def __init__(self, device_type="auto", device_id=0):
         """Initialize with optional device specification."""
@@ -70,7 +70,7 @@ class NumpyBackend:
 
 ### 2. Backend Registration
 
-The NumPy backend will be registered with Prism's backend registry:
+The NumPy backend will be registered with Nebula's backend registry:
 
 ```python
 # src/backends/__init__.py
@@ -150,18 +150,18 @@ The NumPy backend will optimize for different hardware by:
    - AVX/AVX2/AVX-512 on x86
    - Tensor cores on supported hardware
 
-## Integration with Existing Prism Components
+## Integration with Existing Nebula Components
 
 ### Device Context Integration
 
 ```python
-with prism.device("aws.graviton", version=3):
+with nebula.device("aws.graviton", version=3):
     # This will use Graviton-optimized code
-    result1 = prism.matrix_multiply(a, b)
+    result1 = nebula.matrix_multiply(a, b)
 
-with prism.use_numpy_backend():
+with nebula.use_numpy_backend():
     # This will use NumPy's implementation with MKL/OpenBLAS
-    result2 = prism.matrix_multiply(a, b)
+    result2 = nebula.matrix_multiply(a, b)
 ```
 
 ### Automatic Backend Selection
@@ -202,17 +202,17 @@ def get_optimal_backend_for_operation(operation_name):
 ## Testing Strategy
 
 1. **Unit Tests**: Test each operation against reference NumPy implementation
-2. **Performance Tests**: Benchmark against native NumPy and other Prism backends
+2. **Performance Tests**: Benchmark against native NumPy and other Nebula backends
 3. **Hardware-Specific Tests**: Verify optimizations on different hardware
 4. **Edge Cases**: Test with various input sizes, types, and memory layouts
 5. **Integration Tests**: Verify correct operation in complex workflows
 
 ## Conclusion
 
-Implementing NumPy backends for Prism creates a powerful combination:
+Implementing NumPy backends for Nebula creates a powerful combination:
 - Leverage NumPy's optimized implementations
-- Benefit from Prism's hardware-specific capabilities
+- Benefit from Nebula's hardware-specific capabilities
 - Provide a familiar interface for scientific computing users
 - Enable smooth transitions between different backends based on workload
 
-This approach provides the best of both worlds—NumPy's mature, optimized implementations with Prism's hardware-aware optimizations and unified programming model.
+This approach provides the best of both worlds—NumPy's mature, optimized implementations with Nebula's hardware-aware optimizations and unified programming model.

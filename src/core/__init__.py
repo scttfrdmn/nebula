@@ -1,5 +1,5 @@
 """
-Prism core module for hardware abstraction and runtime management.
+Nebula core module for hardware abstraction and runtime management.
 """
 
 from .device import Device

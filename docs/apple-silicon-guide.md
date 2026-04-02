@@ -1,12 +1,12 @@
-# Apple Silicon Guide for Prism Framework
+# Apple Silicon Guide for Nebula Framework
 
 ## Overview
 
-This guide provides detailed information about using Apple Silicon processors with the Prism framework. Apple Silicon support enables high-performance scientific computing on macOS devices, with optimizations for specialized hardware features like the Neural Engine, AMX coprocessors, and hardware-accelerated graphics.
+This guide provides detailed information about using Apple Silicon processors with the Nebula framework. Apple Silicon support enables high-performance scientific computing on macOS devices, with optimizations for specialized hardware features like the Neural Engine, AMX coprocessors, and hardware-accelerated graphics.
 
 ## Supported Apple Silicon Variants
 
-Prism provides comprehensive support for all Apple Silicon variants across generations:
+Nebula provides comprehensive support for all Apple Silicon variants across generations:
 
 ### M1 Series
 
@@ -46,11 +46,11 @@ Apple's Neural Engine is a dedicated processor optimized for machine learning wo
 - M3: 16-core Neural Engine (18 TOPS)
 - M4: 16-core Neural Engine (38 TOPS)
 
-Prism provides an API to leverage the Neural Engine for accelerating machine learning workloads. While the direct Neural Engine programming is handled through Apple's Core ML framework, Prism provides a consistent interface for device selection and utilization.
+Nebula provides an API to leverage the Neural Engine for accelerating machine learning workloads. While the direct Neural Engine programming is handled through Apple's Core ML framework, Nebula provides a consistent interface for device selection and utilization.
 
 ### 2. AMX Coprocessor
 
-The Apple Matrix Coprocessor (AMX) provides specialized acceleration for matrix operations. Though largely undocumented, Prism detects AMX support and provides an API for applications to take advantage of the matrix coprocessor through the Accelerate framework.
+The Apple Matrix Coprocessor (AMX) provides specialized acceleration for matrix operations. Though largely undocumented, Nebula detects AMX support and provides an API for applications to take advantage of the matrix coprocessor through the Accelerate framework.
 
 ### 3. Hardware-Accelerated Graphics
 
@@ -60,18 +60,18 @@ M3 and M4 chips feature advanced GPU capabilities:
 - **Hardware Ray Tracing**: Enables realistic lighting simulation for graphics workloads
 - **Mesh Shading**: Provides advanced geometry processing capabilities
 
-These features are detected by Prism and exposed through the device interface.
+These features are detected by Nebula and exposed through the device interface.
 
 ### 4. Unified Memory Architecture
 
-Apple Silicon's unified memory architecture allows the CPU, GPU, and Neural Engine to share the same memory pool without data copying. Prism takes advantage of this architecture for efficient memory management.
+Apple Silicon's unified memory architecture allows the CPU, GPU, and Neural Engine to share the same memory pool without data copying. Nebula takes advantage of this architecture for efficient memory management.
 
-## Using Apple Silicon in Prism
+## Using Apple Silicon in Nebula
 
 ### Basic Usage
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Use default device (automatically detects Apple Silicon on macOS)
 device = pr.get_active_device()
@@ -86,10 +86,10 @@ print(f"Neural Engine: {capabilities['neural_engine_tops']} TOPS")
 
 ### Context Managers
 
-Prism provides specialized context managers for each Apple Silicon variant:
+Nebula provides specialized context managers for each Apple Silicon variant:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Using generic Apple Silicon context manager
 with pr.apple_silicon(version="M1Pro") as device:
@@ -122,7 +122,7 @@ with pr.m4() as device:
 For professional workloads requiring more cores and memory bandwidth:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Using M1 Ultra for maximum performance
 with pr.m1_ultra() as device:
@@ -140,7 +140,7 @@ with pr.m3_max() as device:
 ### Workload Optimizations
 
 ```python
-import prism as pr
+import nebula as pr
 import numpy as np
 
 # Allocate and use memory efficiently
@@ -160,10 +160,10 @@ with pr.m4_pro() as device:
 
 ### Automatic Device Selection
 
-Prism can automatically select the optimal device for your workload:
+Nebula can automatically select the optimal device for your workload:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # For inference workloads, prefers M4 for newer Neural Engine
 inference_device = pr.create_optimal_device(
@@ -190,7 +190,7 @@ hpc_device = pr.create_optimal_device(
 ### M3/M4 Ray Tracing
 
 ```python
-import prism as pr
+import nebula as pr
 
 with pr.m3() as device:
     if device.supports_ray_tracing():
@@ -205,7 +205,7 @@ with pr.m3() as device:
 ### Neural Engine Acceleration
 
 ```python
-import prism as pr
+import nebula as pr
 
 with pr.m4() as device:
     # Get Neural Engine capabilities
@@ -241,7 +241,7 @@ with pr.m4() as device:
 
 ### Detection Issues
 
-If Prism fails to detect your Apple Silicon device correctly:
+If Nebula fails to detect your Apple Silicon device correctly:
 
 ```python
 import os
@@ -250,7 +250,7 @@ import os
 os.environ["APPLE_SILICON_VERSION"] = "M2Pro"
 
 # Now create a device
-import prism as pr
+import nebula as pr
 device = pr.get_active_device()
 ```
 
@@ -259,7 +259,7 @@ device = pr.get_active_device()
 If your workload requires a specific hardware feature:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Check for hardware ray tracing support
 device = pr.get_active_device()
@@ -271,7 +271,7 @@ if not device.supports_ray_tracing():
 ## Example
 
 ```python
-import prism as pr
+import nebula as pr
 import numpy as np
 
 def main():

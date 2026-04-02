@@ -1,5 +1,5 @@
 """
-Example usage of the assembly backend in Prism framework.
+Example usage of the assembly backend in Nebula framework.
 
 This example demonstrates how to:
 1. Generate assembly code for different architectures
@@ -15,7 +15,7 @@ import numpy as np
 # Add project root to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# Import Prism framework components
+# Import Nebula framework components
 from src.backends.asmbackend import (
     ARMAssemblyGenerator, 
     X86AssemblyGenerator,

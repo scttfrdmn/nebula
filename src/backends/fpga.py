@@ -1,5 +1,5 @@
 """
-AWS FPGA backend support for Prism.
+AWS FPGA backend support for Nebula.
 
 This module provides a backend implementation for AWS FPGA instances (F1),
 which allow for custom hardware accelerators using FPGA technology.

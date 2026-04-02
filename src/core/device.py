@@ -190,14 +190,14 @@ class DeviceContext:
             The activated device
         """
         # Import here to avoid circular imports
-        import prism
+        import nebula
         
         # Save the previous device
-        self.previous_device = prism.get_active_device()
+        self.previous_device = nebula.get_active_device()
         
         # Create and set the new device
         self.device = get_device(self.device_type, self.device_id, self.version)
-        prism.set_active_device(self.device)
+        nebula.set_active_device(self.device)
         
         return self.device
     
@@ -206,8 +206,8 @@ class DeviceContext:
         Exit the context, restoring the previous device.
         """
         # Import here to avoid circular imports
-        import prism
+        import nebula
         
         # Restore the previous device
         if self.previous_device is not None:
-            prism.set_active_device(self.previous_device)
+            nebula.set_active_device(self.previous_device)

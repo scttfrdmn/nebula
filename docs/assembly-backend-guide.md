@@ -1,10 +1,10 @@
 # Assembly Language Backend Guide
 
-This guide provides an overview of the Assembly backend in the Prism framework, which allows for generating, assembling, and executing optimized architecture-specific assembly code.
+This guide provides an overview of the Assembly backend in the Nebula framework, which allows for generating, assembling, and executing optimized architecture-specific assembly code.
 
 ## Overview
 
-The Assembly backend enables Prism to generate highly optimized code for specific processor architectures by directly using assembly language instructions. This approach provides the maximum level of control over hardware features and can achieve performance beyond what's possible with high-level languages.
+The Assembly backend enables Nebula to generate highly optimized code for specific processor architectures by directly using assembly language instructions. This approach provides the maximum level of control over hardware features and can achieve performance beyond what's possible with high-level languages.
 
 The backend supports two major architectures:
 - **ARM** (ARMv8, ARMv9): Including NEON and SVE vector instructions

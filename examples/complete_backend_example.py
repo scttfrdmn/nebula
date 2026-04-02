@@ -1,5 +1,5 @@
 """
-Complete example demonstrating the integrated low-level backends in Prism.
+Complete example demonstrating the integrated low-level backends in Nebula.
 
 This example shows how to:
 1. Use the low-level backends via direct function calls
@@ -16,8 +16,8 @@ import numpy as np
 # Add project root to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# Import Prism framework components
-import src as prism
+# Import Nebula framework components
+import src as nebula
 from src.core.lowlevel import vector_add, matrix_multiply
 from src.backends.asmbackend import AssemblyBackend
 
@@ -56,7 +56,7 @@ def backend_switching_example():
     
     # Use explicit assembly backend
     print("Vector addition with assembly backend:")
-    with prism.use_assembly_backend():
+    with nebula.use_assembly_backend():
         start = time.time()
         result_asm = vector_add(a, b)
         end = time.time()
@@ -92,7 +92,7 @@ def device_specific_example():
     
     # Use with Apple Silicon context manager
     print("Matrix multiplication with Apple Silicon optimization:")
-    with prism.m1():  # Will use M1 if available, or fallback gracefully
+    with nebula.m1():  # Will use M1 if available, or fallback gracefully
         start = time.time()
         result_m1 = matrix_multiply(a, b)
         end = time.time()
@@ -316,8 +316,8 @@ def combined_example():
     print("Using combination of device and backend context managers:")
     
     # Try to use M1 with assembly backend
-    with prism.m1():
-        with prism.use_assembly_backend():
+    with nebula.m1():
+        with nebula.use_assembly_backend():
             print("Matrix multiplication:")
             start = time.time()
             result1 = matrix_multiply(a, b)
@@ -350,7 +350,7 @@ def combined_example():
 
 def main():
     """Main function to run all examples."""
-    print("Prism Low-Level Backend Integration Examples")
+    print("Nebula Low-Level Backend Integration Examples")
     print("===========================================")
     
     # Run examples

@@ -1,5 +1,5 @@
 """
-Prism: Parallel Research Infrastructure for Scientific Multiprocessing
+Nebula: Parallel Research Infrastructure for Scientific Multiprocessing
 
 A framework for scientific computing on AWS Silicon and other hardware platforms.
 """
@@ -74,7 +74,7 @@ def device(device_type: str = None, device_id: int = 0, version=None):
     
     This is a convenience wrapper around DeviceContext that allows for a cleaner API:
     ```
-    with prism.device("aws.graviton", version="3E"):
+    with nebula.device("aws.graviton", version="3E"):
         # Code executed with Graviton 3E active
     ```
     
@@ -95,7 +95,7 @@ def use_backend(backend_name: str):
     
     Example:
     ```
-    with prism.use_backend("assembly"):
+    with nebula.use_backend("assembly"):
         # Code executed with assembly backend
     ```
     
@@ -147,7 +147,7 @@ def graviton(version=None, device_id: int = 0):
     
     Example:
     ```
-    with prism.graviton(version=3):
+    with nebula.graviton(version=3):
         # Code executed with Graviton 3 active
     ```
     
@@ -197,7 +197,7 @@ def apple_silicon(version=None, device_id: int = 0):
     
     Example:
     ```
-    with prism.apple_silicon(version="M1Pro"):
+    with nebula.apple_silicon(version="M1Pro"):
         # Code executed with M1 Pro active
     ```
     

@@ -1,8 +1,8 @@
-# Prism-BLAS: Implementing BLAS-like Libraries for AWS Silicon
+# Nebula-BLAS: Implementing BLAS-like Libraries for AWS Silicon
 
 ## Executive Summary
 
-This document outlines the implementation approach for creating BLAS-like libraries for the Prism framework, specifically optimized for AWS Silicon (Graviton, Trainium, and Inferentia). The goal is to provide familiar interfaces similar to CUDA libraries (cuBLAS, cuDNN) while leveraging the unique capabilities of AWS hardware.
+This document outlines the implementation approach for creating BLAS-like libraries for the Nebula framework, specifically optimized for AWS Silicon (Graviton, Trainium, and Inferentia). The goal is to provide familiar interfaces similar to CUDA libraries (cuBLAS, cuDNN) while leveraging the unique capabilities of AWS hardware.
 
 ## 1. Background and Motivation
 
@@ -17,7 +17,7 @@ BLAS (Basic Linear Algebra Subprograms) and similar libraries form the foundatio
 
 ## 2. Architecture Overview
 
-Prism-BLAS will follow a layered architecture:
+Nebula-BLAS will follow a layered architecture:
 
 ```
 ┌───────────────────────────────────────────────────────────────┐
@@ -76,7 +76,7 @@ The backend system will support multiple hardware targets:
 
 ## 3. Core Libraries
 
-### 3.1 Prism-BLAS
+### 3.1 Nebula-BLAS
 
 A complete BLAS implementation with three levels:
 
@@ -96,7 +96,7 @@ A complete BLAS implementation with three levels:
 API Example:
 ```python
 # High-level API
-import prism.blas as pblas
+import nebula.blas as pblas
 
 # Matrix multiplication
 C = pblas.matmul(A, B)
@@ -105,11 +105,11 @@ C = pblas.matmul(A, B)
 pblas.sgemm('N', 'N', m, n, k, alpha, A, lda, B, ldb, beta, C, ldc)
 
 # With hardware selection
-with prism.device("aws.graviton3"):
+with nebula.device("aws.graviton3"):
     C = pblas.matmul(A, B)  # Uses Graviton 3 optimized implementation
 ```
 
-### 3.2 Prism-DNN
+### 3.2 Nebula-DNN
 
 Neural network primitives similar to cuDNN:
 
@@ -132,7 +132,7 @@ Neural network primitives similar to cuDNN:
 
 API Example:
 ```python
-import prism.dnn as pdnn
+import nebula.dnn as pdnn
 
 # Create descriptors
 x_desc = pdnn.TensorDescriptor(dims=(batch_size, channels, height, width), dtype='float32')
@@ -143,7 +143,7 @@ conv_desc = pdnn.ConvolutionDescriptor(padding=(pad_h, pad_w), strides=(stride_h
 pdnn.convolution_forward(x_desc, x_data, w_desc, w_data, conv_desc, y_desc, y_data)
 ```
 
-### 3.3 Prism-FFT
+### 3.3 Nebula-FFT
 
 Fast Fourier Transform implementation:
 
@@ -158,7 +158,7 @@ Fast Fourier Transform implementation:
 
 API Example:
 ```python
-import prism.fft as pfft
+import nebula.fft as pfft
 
 # Create FFT plan
 plan = pfft.Plan1D(size=1024, type='C2C', in_place=False)
@@ -222,7 +222,7 @@ output = plan.execute(input_data)
 Backend implementations will conform to a standard interface:
 
 ```python
-class PrismBLASBackend:
+class NebulaBLASBackend:
     """Interface for BLAS backend implementations."""
     
     def get_capabilities(self) -> Dict[str, Any]:
@@ -324,6 +324,6 @@ Comprehensive testing will ensure correctness and performance:
 
 ## 7. Conclusion
 
-Implementing BLAS-like libraries for the Prism framework will provide essential building blocks for scientific computing and machine learning workloads on AWS Silicon. By offering familiar interfaces with hardware-specific optimizations, these libraries will enable developers to leverage the full potential of AWS hardware while maintaining compatibility with existing codebases.
+Implementing BLAS-like libraries for the Nebula framework will provide essential building blocks for scientific computing and machine learning workloads on AWS Silicon. By offering familiar interfaces with hardware-specific optimizations, these libraries will enable developers to leverage the full potential of AWS hardware while maintaining compatibility with existing codebases.
 
-The layered architecture approach allows both high-level ease of use and low-level performance optimization, making Prism-BLAS and related libraries suitable for a wide range of applications and user expertise levels.
+The layered architecture approach allows both high-level ease of use and low-level performance optimization, making Nebula-BLAS and related libraries suitable for a wide range of applications and user expertise levels.

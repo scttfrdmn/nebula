@@ -1,5 +1,5 @@
 """
-Prism hardware capability detection and selection system.
+Nebula hardware capability detection and selection system.
 
 This module provides functionality for automatically detecting available hardware
 capabilities and selecting the appropriate backend based on workload characteristics.

@@ -1,10 +1,10 @@
-# Compiler Support in Prism Framework
+# Compiler Support in Nebula Framework
 
-The Prism framework provides support for multiple compilers to enable optimal code generation and execution across different architectures and platforms. This document outlines the supported compilers and their specific optimizations.
+The Nebula framework provides support for multiple compilers to enable optimal code generation and execution across different architectures and platforms. This document outlines the supported compilers and their specific optimizations.
 
 ## Supported Compilers
 
-The C/C++ backend in Prism supports the following compilers:
+The C/C++ backend in Nebula supports the following compilers:
 
 ### 1. GCC (GNU Compiler Collection)
 - **Detection**: Automatically detected in PATH as `gcc`/`g++`

@@ -1,18 +1,18 @@
-# PRISM in Practice: A Practical Programming Experience
+# NEBULA in Practice: A Practical Programming Experience
 
 ## 1. Overview
 
-This document illustrates how PRISM (Parallel Research Infrastructure for Scientific Multiprocessing) would manifest in practical scientific programming across various domains and user proficiency levels. Through concrete code examples and usage patterns, we demonstrate how PRISM bridges the gap between high-level scientific concepts and hardware-accelerated computing while maintaining an intuitive, domain-appropriate syntax.
+This document illustrates how NEBULA (Parallel Research Infrastructure for Scientific Multiprocessing) would manifest in practical scientific programming across various domains and user proficiency levels. Through concrete code examples and usage patterns, we demonstrate how NEBULA bridges the gap between high-level scientific concepts and hardware-accelerated computing while maintaining an intuitive, domain-appropriate syntax.
 
 ## 2. Core Programming Patterns
 
 ### 2.1 Python-First Scientific Interface
 
-Most scientists would interact with PRISM primarily through Python, using domain-specific libraries with syntax that feels natural to scientific computing practitioners:
+Most scientists would interact with NEBULA primarily through Python, using domain-specific libraries with syntax that feels natural to scientific computing practitioners:
 
 ```python
-import prism as pr
-import prism.genomics as prg
+import nebula as pr
+import nebula.genomics as prg
 
 # Load data using domain-specific loaders
 sequences = prg.read_fastq("samples.fastq")
@@ -39,7 +39,7 @@ This interface feels immediately familiar to scientists using tools like BioPyth
 
 ### 2.2 Pipeline Definition and Staging
 
-For complex multi-step analyses, Prism offers a pipeline interface for defining workflows with explicit execution stages:
+For complex multi-step analyses, Nebula offers a pipeline interface for defining workflows with explicit execution stages:
 
 ```python
 @pr.pipeline
@@ -64,7 +64,7 @@ def wgs_analysis(sample_id, reference_genome):
 results = wgs_analysis("SAMPLE123", "GRCh38")
 ```
 
-The pipeline definition makes data dependencies explicit while enabling Prism to optimize execution across available hardware resources.
+The pipeline definition makes data dependencies explicit while enabling Nebula to optimize execution across available hardware resources.
 
 ### 2.3 Hardware Control and Performance Tuning
 
@@ -127,13 +127,13 @@ variant_pattern = prg.pattern("A[CG]GT > T[CT]GT")
 matches = variant_pattern.find_in(genome)
 
 # Chemistry-specific reaction definitions
-from prism.chemistry import Reaction, Molecule
+from nebula.chemistry import Reaction, Molecule
 reactants = [Molecule("CCO"), Molecule("CCOOH")]
 reaction = Reaction(reactants, temperature=350, catalyst="H2SO4")
 products = reaction.simulate()
 
 # Physical simulations with dimensional analysis
-from prism.physics import Vector, units
+from nebula.physics import Vector, units
 force = Vector(10, 20, 30) * units.newton
 mass = 5 * units.kg
 acceleration = force / mass  # Automatically handles units
@@ -147,12 +147,12 @@ For computational scientists focused on optimization and performance:
 
 ```cpp
 // C++ code with explicit memory management
-prism::Device device = prism::get_device("trainium");
-prism::Memory<float> device_matrix = device.allocate<float>(rows * cols);
-prism::copy_to_device(host_matrix, device_matrix, rows * cols * sizeof(float));
+nebula::Device device = nebula::get_device("trainium");
+nebula::Memory<float> device_matrix = device.allocate<float>(rows * cols);
+nebula::copy_to_device(host_matrix, device_matrix, rows * cols * sizeof(float));
 
 // Launch optimized matrix operation
-prism::launch_kernel("optimized_matmul", 
+nebula::launch_kernel("optimized_matmul", 
                       {device_matrix, another_matrix, result_matrix},
                       {grid_dim}, {block_dim});
 ```
@@ -186,7 +186,7 @@ Library developers can create hardware-specific implementations while maintainin
 
 ### 3.4 Hybrid Programming
 
-Prism supports mixing high-level and low-level code for incremental optimization:
+Nebula supports mixing high-level and low-level code for incremental optimization:
 
 ```python
 # Python code with embedded performance-critical sections
@@ -212,8 +212,8 @@ This approach allows scientists to optimize critical sections incrementally with
 ### 4.1 Genomics and Bioinformatics
 
 ```python
-import prism as pr
-import prism.genomics as prg
+import nebula as pr
+import nebula.genomics as prg
 
 # Create analysis pipeline
 @sm.pipeline

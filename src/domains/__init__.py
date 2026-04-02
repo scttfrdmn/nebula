@@ -1,3 +1,3 @@
 """
-Prism domain-specific libraries for scientific computing.
+Nebula domain-specific libraries for scientific computing.
 """

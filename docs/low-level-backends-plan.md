@@ -1,13 +1,13 @@
 # Low-Level Backends Implementation Plan
 
-This document outlines the implementation plan for adding architecture-specific low-level backends to the Prism framework, specifically:
+This document outlines the implementation plan for adding architecture-specific low-level backends to the Nebula framework, specifically:
 
 1. C/C++ backends using architecture-specific compilers
 2. Assembly language backends for ARM, AMD, and Intel processors
 
 ## Overview
 
-Low-level backends will enable the Prism framework to generate and execute highly optimized code specific to target architectures. This approach allows scientific computations to leverage architecture-specific features, instruction sets, and optimization techniques that may not be accessible through higher-level abstractions.
+Low-level backends will enable the Nebula framework to generate and execute highly optimized code specific to target architectures. This approach allows scientific computations to leverage architecture-specific features, instruction sets, and optimization techniques that may not be accessible through higher-level abstractions.
 
 ## Part 1: C/C++ Backends with Architecture-Specific Compilers
 
@@ -349,7 +349,7 @@ class AssemblyKernel:
    - Create loop unrolling and software pipelining optimizations
    - Add specialized memory access patterns (non-temporal loads/stores)
 
-## Integration with Prism Framework
+## Integration with Nebula Framework
 
 ### Backend Interface
 
@@ -388,7 +388,7 @@ class LowLevelBackend:
 
 ### Device Integration
 
-Extend Prism's device abstraction to include these backends:
+Extend Nebula's device abstraction to include these backends:
 
 ```python
 class ARMAssemblyDevice(Device):
@@ -519,7 +519,7 @@ src/
    - Test on AMD and Intel processors
 
 4. **Week 7-8**: Integration and optimization
-   - Integrate with Prism framework
+   - Integrate with Nebula framework
    - Optimize performance
    - Add caching and auto-tuning
 
@@ -546,6 +546,6 @@ src/
 
 ## Conclusion
 
-The implementation of C/C++ and Assembly language backends will significantly enhance the Prism framework's performance capabilities for scientific computing workloads. By leveraging architecture-specific features and instruction sets, Prism will be able to deliver near-native performance while maintaining the convenience and flexibility of a Python-based interface.
+The implementation of C/C++ and Assembly language backends will significantly enhance the Nebula framework's performance capabilities for scientific computing workloads. By leveraging architecture-specific features and instruction sets, Nebula will be able to deliver near-native performance while maintaining the convenience and flexibility of a Python-based interface.
 
-This approach builds upon the existing device abstraction layer in Prism, extending it to support low-level optimization techniques that are critical for high-performance scientific computing.
+This approach builds upon the existing device abstraction layer in Nebula, extending it to support low-level optimization techniques that are critical for high-performance scientific computing.

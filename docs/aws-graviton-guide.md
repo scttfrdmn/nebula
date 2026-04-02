@@ -1,8 +1,8 @@
-# AWS Graviton Guide for Prism Framework
+# AWS Graviton Guide for Nebula Framework
 
 ## Introduction
 
-AWS Graviton processors are custom-designed by AWS using 64-bit Arm cores to deliver the best price-performance for cloud workloads. This guide provides detailed information on how to leverage Graviton processors effectively within the Prism framework.
+AWS Graviton processors are custom-designed by AWS using 64-bit Arm cores to deliver the best price-performance for cloud workloads. This guide provides detailed information on how to leverage Graviton processors effectively within the Nebula framework.
 
 ## AWS Graviton Processor Generations
 
@@ -109,14 +109,14 @@ AWS Graviton processors are custom-designed by AWS using 64-bit Arm cores to del
 
 *Graviton 3E provides up to 35% higher vector performance while maintaining the same 256-bit width.
 
-## Using Graviton with Prism
+## Using Graviton with Nebula
 
 ### Automatic Detection
 
-Prism automatically detects available Graviton processors and their specific versions:
+Nebula automatically detects available Graviton processors and their specific versions:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Create a device using automatic detection
 device = pr.backends.GravitonDevice()
@@ -129,7 +129,7 @@ print(f"Vector width: {device.get_optimal_vector_width()} bits")
 You can explicitly select a specific Graviton version:
 
 ```python
-import prism as pr
+import nebula as pr
 
 # Create specific Graviton devices
 g1 = pr.backends.Graviton1Device()
@@ -147,7 +147,7 @@ g3e_alt = pr.backends.GravitonDevice(version="3E")
 Use the context manager for temporary device selection:
 
 ```python
-import prism as pr
+import nebula as pr
 
 with pr.device(type="aws.graviton", version=3):
     # Code in this block uses Graviton 3
@@ -161,7 +161,7 @@ with pr.device(type="aws.graviton", version=3):
 Graviton 3E offers specialized capabilities for HPC and networking:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.Graviton3EDevice()
 
@@ -182,7 +182,7 @@ elif device.is_network_optimized():
 Leverage Graviton 4's unique features:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.Graviton4Device()
 
@@ -203,7 +203,7 @@ if device.enable_confidential_computing():
 For best performance, align memory to the vector width of the processor:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.GravitonDevice()
 alignment = device.get_optimal_memory_alignment()
@@ -218,7 +218,7 @@ aligned_buffer = device.allocate_memory(size_bytes=1024)
 Write code that adapts to the available vector width:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.GravitonDevice()
 vector_width = device.get_optimal_vector_width()
@@ -235,7 +235,7 @@ for i in range(0, data_length, elements_per_vector):
 SVE programming on Graviton 3 and later:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.GravitonDevice()
 
@@ -256,7 +256,7 @@ else:
 Different Graviton processors support different data types optimally:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.GravitonDevice()
 
@@ -288,7 +288,7 @@ For HPC workloads on HPC7g instances:
 Example:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.Graviton3EDevice()
 
@@ -316,7 +316,7 @@ For networking workloads on C7gn instances:
 Example:
 
 ```python
-import prism as pr
+import nebula as pr
 
 device = pr.backends.Graviton3EDevice()
 
@@ -334,4 +334,4 @@ if device.is_network_optimized():
 
 ## Conclusion
 
-AWS Graviton processors offer excellent price-performance for cloud workloads. By understanding the specific capabilities of each generation and leveraging Prism's abstractions, you can fully utilize these processors for your computing needs. The Graviton 3E and Graviton 4 processors, in particular, offer specialized capabilities that can significantly accelerate certain workloads when properly utilized.
+AWS Graviton processors offer excellent price-performance for cloud workloads. By understanding the specific capabilities of each generation and leveraging Nebula's abstractions, you can fully utilize these processors for your computing needs. The Graviton 3E and Graviton 4 processors, in particular, offer specialized capabilities that can significantly accelerate certain workloads when properly utilized.

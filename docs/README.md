@@ -1,9 +1,9 @@
-# Prism Documentation
+# Nebula Documentation
 
-This directory contains design documents and specifications for the Prism framework.
+This directory contains design documents and specifications for the Nebula framework.
 
 ## Overview Documents
 
-- [Language Design](prism-language-design.md) - Details on Prism's multi-language ecosystem design
-- [Pluggable Backend](prism-pluggable-backend.md) - Architecture for supporting multiple hardware platforms
-- [Practical Usage](prism-practical-usage.md) - Examples and coding patterns
+- [Language Design](nebula-language-design.md) - Details on Nebula's multi-language ecosystem design
+- [Pluggable Backend](nebula-pluggable-backend.md) - Architecture for supporting multiple hardware platforms
+- [Practical Usage](nebula-practical-usage.md) - Examples and coding patterns

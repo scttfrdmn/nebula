@@ -1,5 +1,5 @@
 """
-Prism hardware-specific backends for different compute architectures.
+Nebula hardware-specific backends for different compute architectures.
 
 This package provides backend implementations for various hardware accelerators,
 with specialized optimizations for specific hardware versions, as well as
@@ -82,7 +82,7 @@ logger = logging.getLogger(__name__)
 
 class BackendRegistry:
     """
-    Registry for Prism backends.
+    Registry for Nebula backends.
     
     This class maintains a registry of available backends with their capabilities,
     allowing the framework to discover and select appropriate backends at runtime.

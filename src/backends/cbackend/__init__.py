@@ -1,5 +1,5 @@
 """
-C/C++ backend for the Prism framework.
+C/C++ backend for the Nebula framework.
 
 This module provides a backend that generates, compiles, and executes
 optimized C/C++ code for various processor architectures.

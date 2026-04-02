@@ -1,5 +1,5 @@
 """
-Example usage of the C/C++ backend in Prism framework.
+Example usage of the C/C++ backend in Nebula framework.
 
 This example demonstrates how to:
 1. Generate C/C++ code for different architectures
@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 # Add project root to path for imports
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-# Import Prism framework components
+# Import Nebula framework components
 from src.backends.cbackend import (
     CCodeGenerator,
     CompilerWrapper,

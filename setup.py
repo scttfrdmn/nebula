@@ -3,12 +3,12 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="prism",
+    name="nebula",
     version="0.1.0",
     description="Parallel Research Infrastructure for Scientific Multiprocessing",
     author="Scott Friedman",
     author_email="scott.friedman@example.com",
-    url="https://github.com/scttfrdmn/project-prism",
+    url="https://github.com/scttfrdmn/nebula",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
     classifiers=[

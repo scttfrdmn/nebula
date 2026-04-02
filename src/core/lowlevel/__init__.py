@@ -1,8 +1,8 @@
 """
-Low-level backend integration for the Prism framework.
+Low-level backend integration for the Nebula framework.
 
 This module provides interfaces and infrastructure for integrating low-level
-backends (C/C++, Assembly) with the core Prism framework, enabling highly 
+backends (C/C++, Assembly) with the core Nebula framework, enabling highly 
 optimized architecture-specific implementations of operations.
 """
 

@@ -1,5 +1,5 @@
 """
-AWS Inferentia backend support for Prism.
+AWS Inferentia backend support for Nebula.
 
 This module provides a backend implementation for AWS Inferentia hardware,
 which is designed specifically for high-performance machine learning inference.
