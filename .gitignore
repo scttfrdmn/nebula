@@ -64,3 +64,32 @@ Thumbs.db:encryptable
 ehthumbs.db
 ehthumbs_vista.db
 *.stackdump
+
+# Type checking
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# Go (future runtime)
+nebula-runtime
+nebula-runtime.exe
+*.test
+
+# C/Assembly build artifacts
+*.o
+*.a
+*.dylib
+*.dll
+*.dSYM/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docs build
+docs/_build/
+site/
